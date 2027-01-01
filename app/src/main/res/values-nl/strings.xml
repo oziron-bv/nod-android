@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="setup_intro">Verbind met je eigen Nod-server via HTTPS.</string>
+    <string name="server_address">Serveradres</string>
+    <string name="access_key">Toegangssleutel</string>
+    <string name="connect">Verbinden</string>
+    <string name="connecting">Verbinden…</string>
+    <string name="reconnect">Opnieuw verbinden met %1$s</string>
+    <string name="key_warning">Je toegangssleutel geeft volledige toegang tot je Nod. Vul hem alleen zelf in en deel hem met niemand.</string>
+    <string name="unofficial">Onofficiële app uit de community. Niet verbonden aan n8n.</string>
+
+    <string name="menu">Menu</string>
+    <string name="menu_reload">Vernieuwen</string>
+    <string name="menu_change_server">Andere server</string>
+    <string name="menu_about">Over deze app</string>
+    <string name="change_server_question">Dit verwijdert het opgeslagen serveradres en de toegangssleutel van deze telefoon.</string>
+    <string name="about_text">Een kleine opensource-app voor je eigen Nod-server.\n\nOnofficiële app uit de community. Niet verbonden aan of goedgekeurd door n8n. Nod wordt gemaakt door het project n8n-io/nod.\n\nLicentie: Apache 2.0.</string>
+    <string name="about_source">Broncode</string>
+
+    <string name="download_saved">Opgeslagen: %1$s</string>
+    <string name="download_failed">Downloaden mislukt.</string>
+
+    <string name="error_page">De pagina kon niet worden geladen. Tik hier om het opnieuw te proberen.</string>
+    <string name="error_sign_in_state">Aanmelden mislukt: de beveiligingscontrole klopte niet. Probeer het opnieuw.</string>
+    <string name="error_origin_empty">Verbinden mislukt: vul een serveradres in.</string>
+    <string name="error_origin_not_absolute">Verbinden mislukt: gebruik een volledig adres dat begint met https://.</string>
+    <string name="error_origin_scheme">Verbinden mislukt: alleen https:// is toegestaan.</string>
+    <string name="error_origin_userinfo">Verbinden mislukt: een adres met gebruikersnaam of wachtwoord mag niet.</string>
+    <string name="error_origin_path">Verbinden mislukt: vul alleen het serveradres in, zonder pad.</string>
+    <string name="error_origin_host">Verbinden mislukt: de servernaam is ongeldig.</string>
+    <string name="error_origin_port">Verbinden mislukt: de poort is ongeldig.</string>
+    <string name="error_offline">Verbinden mislukt: de server is onbereikbaar. Controleer je verbinding (en Tailscale of VPN) en probeer het opnieuw.</string>
+    <string name="error_tls">Verbinden mislukt: het servercertificaat kon niet worden gecontroleerd.</string>
+    <string name="error_unauthorized">Verbinden mislukt: de toegangssleutel werd geweigerd.</string>
+    <string name="error_rejected">Verbinden mislukt: de server weigerde het verzoek.</string>
+    <string name="error_unknown">Verbinden mislukt: onbekende fout. Probeer het opnieuw.</string>
+</resources>

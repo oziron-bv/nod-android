@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Nod Client</string>
+    <string name="source_url" translatable="false">https://github.com/oziron-bv/nod-android</string>
+
+    <string name="setup_intro">Connect to your own Nod server over HTTPS.</string>
+    <string name="server_address">Server address</string>
+    <string name="access_key">Access key</string>
+    <string name="connect">Connect</string>
+    <string name="connecting">Connecting…</string>
+    <string name="reconnect">Reconnect to %1$s</string>
+    <string name="key_warning">Your access key gives full access to your Nod. Only enter it yourself and never share it.</string>
+    <string name="unofficial">Unofficial community app. Not affiliated with n8n.</string>
+
+    <string name="menu">Menu</string>
+    <string name="menu_reload">Reload</string>
+    <string name="menu_change_server">Change server</string>
+    <string name="menu_about">About</string>
+    <string name="change_server_question">This removes the stored server address and access key from this phone.</string>
+    <string name="about_text">A small open source client for your own Nod server.\n\nUnofficial community app. Not affiliated with, or endorsed by, n8n. Nod is developed by the n8n-io/nod project.\n\nLicensed under Apache 2.0.</string>
+    <string name="about_source">Source code</string>
+
+    <string name="download_saved">Saved: %1$s</string>
+    <string name="download_failed">Download failed.</string>
+
+    <string name="error_page">The page could not be loaded. Tap here to try again.</string>
+    <string name="error_sign_in_state">Sign-in failed: the security check did not match. Try again.</string>
+    <string name="error_origin_empty">Connection failed: enter a server address.</string>
+    <string name="error_origin_not_absolute">Connection failed: use a full address that starts with https://.</string>
+    <string name="error_origin_scheme">Connection failed: only https:// is allowed.</string>
+    <string name="error_origin_userinfo">Connection failed: an address with a user name or password is not allowed.</string>
+    <string name="error_origin_path">Connection failed: enter only the server address, without a path.</string>
+    <string name="error_origin_host">Connection failed: the server name is not valid.</string>
+    <string name="error_origin_port">Connection failed: the port is not valid.</string>
+    <string name="error_offline">Connection failed: the server is unreachable. Check your connection (and Tailscale or VPN) and try again.</string>
+    <string name="error_tls">Connection failed: the server certificate could not be verified.</string>
+    <string name="error_unauthorized">Connection failed: the access key was refused.</string>
+    <string name="error_rejected">Connection failed: the server refused the request.</string>
+    <string name="error_unknown">Connection failed: unknown error. Try again.</string>
+</resources>
