@@ -45,6 +45,9 @@ class BackNavigationTest {
     @get:Rule(order = 1)
     val compose = createAndroidComposeRule<MainActivity>()
 
+    @get:Rule(order = 2)
+    val report = ScreenReport()
+
     @Test
     fun t01_backFollowsHistoryThenCloses() {
         assumeTrue("Fixture arguments are missing.", origin.isNotBlank() && token.isNotBlank())

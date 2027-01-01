@@ -68,6 +68,9 @@ class ExternalSignInFlowTest {
     @get:Rule(order = 1)
     val compose = createAndroidComposeRule<MainActivity>()
 
+    @get:Rule(order = 2)
+    val report = ScreenReport()
+
     @Test
     fun t01_signInOpensOutsideWebViewWithoutKey() {
         assumeTrue("Fixture arguments are missing.", origin.isNotBlank() && token.isNotBlank())

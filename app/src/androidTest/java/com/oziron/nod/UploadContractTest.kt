@@ -61,6 +61,9 @@ class UploadContractTest {
     @get:Rule(order = 2)
     val compose = createAndroidComposeRule<MainActivity>()
 
+    @get:Rule(order = 3)
+    val report = ScreenReport()
+
     @Test
     fun t01_uploadIsByteIdentical() {
         assumeTrue("Fixture arguments are missing.", origin.isNotBlank() && token.isNotBlank())
