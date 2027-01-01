@@ -16,7 +16,6 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
-import androidx.test.uiautomator.Until
 import com.oziron.nod.security.SecretStores
 import java.io.File
 import java.security.MessageDigest
@@ -91,21 +90,21 @@ class UploadContractTest {
             }
         )
 
-        val uploadLink = device.wait(Until.findObject(By.textContains("upload")), 30_000)
+        val uploadLink = Screen.find(device, By.textContains("upload"), 30_000)
         assertNotNull("Upload link not found.", uploadLink)
-        uploadLink.click()
+        uploadLink!!.click()
         assertTrue(
             "Upload page is not visible.",
-            device.wait(Until.hasObject(By.textContains("FILE-UPLOAD")), 30_000)
+            Screen.has(device, By.textContains("FILE-UPLOAD"), 30_000)
         )
 
         device.click(device.displayWidth / 2, device.displayHeight / 2)
 
-        val resultNode = device.wait(Until.findObject(By.textContains("UPLOAD-OK")), 60_000)
+        val resultNode = Screen.find(device, By.textContains("UPLOAD-OK"), 60_000)
         assertNotNull("No upload confirmation from the fixture.", resultNode)
         assertTrue(
             "Uploaded bytes differ (expected ${expected.take(12)}…).",
-            resultNode.text.contains(expected)
+            resultNode!!.text.contains(expected)
         )
         source.delete()
     }

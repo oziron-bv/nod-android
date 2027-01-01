@@ -16,7 +16,6 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
-import androidx.test.uiautomator.Until
 import com.oziron.nod.security.SecretStores
 import com.oziron.nod.web.ExternalSignIn
 import org.junit.Assert.assertFalse
@@ -85,7 +84,7 @@ class ExternalSignInFlowTest {
         intended(hasAction(Intent.ACTION_VIEW))
         assertTrue(
             "The WebView went to the provider itself instead of the browser.",
-            device.wait(Until.hasObject(By.textContains("NOD-FIXTURE-OK")), 5_000)
+            Screen.has(device, By.textContains("NOD-FIXTURE-OK"), 5_000)
         )
     }
 
@@ -101,7 +100,7 @@ class ExternalSignInFlowTest {
 
         assertTrue(
             "The original Nod page is not back after signing in.",
-            device.wait(Until.hasObject(By.textContains("NOD-FIXTURE-OK")), 60_000)
+            Screen.has(device, By.textContains("NOD-FIXTURE-OK"), 60_000)
         )
     }
 
@@ -117,11 +116,11 @@ class ExternalSignInFlowTest {
 
         assertTrue(
             "The original Nod page is not back after cancelling.",
-            device.wait(Until.hasObject(By.textContains("NOD-FIXTURE-OK")), 60_000)
+            Screen.has(device, By.textContains("NOD-FIXTURE-OK"), 60_000)
         )
         assertNull(
             "Cancelling must not show a security error.",
-            device.wait(Until.findObject(By.textContains("Sign-in failed")), 2_000)
+            Screen.find(device, By.textContains("Sign-in failed"), 2_000)
         )
     }
 
@@ -137,7 +136,7 @@ class ExternalSignInFlowTest {
 
         assertTrue(
             "A wrong state gave no clear message.",
-            device.wait(Until.hasObject(By.textContains("Sign-in failed")), 60_000)
+            Screen.has(device, By.textContains("Sign-in failed"), 60_000)
         )
     }
 
@@ -153,9 +152,9 @@ class ExternalSignInFlowTest {
     }
 
     private fun tapSignInLink() {
-        val link = device.wait(Until.findObject(By.textContains("sign in")), 30_000)
+        val link = Screen.find(device, By.textContains("sign in"), 30_000)
         assertNotNull("Sign-in link not found on the Nod page.", link)
-        link.click()
+        link!!.click()
     }
 
     private fun waitForPending(): ExternalSignIn.Launch? {

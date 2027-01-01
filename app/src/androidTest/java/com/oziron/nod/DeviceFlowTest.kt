@@ -17,7 +17,6 @@ import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
 import androidx.test.uiautomator.UiObject2
-import androidx.test.uiautomator.Until
 import com.oziron.nod.security.PermissionPolicy
 import com.oziron.nod.security.SecretStores
 import org.junit.Assert.assertFalse
@@ -154,7 +153,7 @@ class DeviceFlowTest {
             answerPermission(allow = false)
         )
 
-        val outcome = device.wait(Until.hasObject(By.textStartsWith("AUDIO-ERROR")), 30_000)
+        val outcome = Screen.has(device, By.textStartsWith("AUDIO-ERROR"), 30_000)
         assertNotNull("The page did not report a refusal.", outcome)
         assertNull(
             "Audio came through without permission.",
@@ -186,8 +185,8 @@ class DeviceFlowTest {
 
         // Once allowed, the page must not see a refusal. A missing audio device on the emulator
         // is a limit of the device, not a refusal.
-        val outcome = device.wait(Until.hasObject(By.text("AUDIO-OK")), 30_000) ||
-            device.wait(Until.hasObject(By.textStartsWith("AUDIO-ERROR")), 5_000)
+        val outcome = Screen.has(device, By.text("AUDIO-OK"), 30_000) ||
+            Screen.has(device, By.textStartsWith("AUDIO-ERROR"), 5_000)
         assertTrue("The audio result never came.", outcome)
         val error = device.findObject(By.textStartsWith("AUDIO-ERROR"))
         if (error != null) {
@@ -228,12 +227,12 @@ class DeviceFlowTest {
     }
 
     private fun openAudioAndStart() {
-        val link = device.wait(Until.findObject(By.text("open audio test")), 30_000)
+        val link = Screen.find(device, By.text("open audio test"), 30_000)
         assertNotNull("Audio link not found on the Nod page.", link)
-        link.click()
-        val start = device.wait(Until.findObject(By.text("start audio")), 30_000)
+        link!!.click()
+        val start = Screen.find(device, By.text("start audio"), 30_000)
         assertNotNull("Start button of the audio test not found.", start)
-        start.click()
+        start!!.click()
     }
 
     /** Rotates this activity only and waits until the display has followed. */

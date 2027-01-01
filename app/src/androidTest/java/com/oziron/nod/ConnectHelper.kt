@@ -2,7 +2,6 @@ package com.oziron.nod
 
 import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
-import androidx.test.uiautomator.Until
 
 /**
  * Connection helpers for the emulator tests.
@@ -42,7 +41,7 @@ object ConnectHelper {
                 if (attempts == 0) tap() else runCatching { tap() }
                 attempts++
             }
-            if (device.wait(Until.hasObject(By.textContains(text)), REACTION_TIMEOUT_MS)) {
+            if (Screen.has(device, By.textContains(text), REACTION_TIMEOUT_MS)) {
                 return true
             }
             val error = visibleError(device)
