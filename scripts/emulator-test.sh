@@ -23,7 +23,7 @@ safe_logcat() {
     adb shell uiautomator dump /sdcard/fail.xml >/dev/null 2>&1 || true
     adb pull /sdcard/fail.xml /tmp/fail-ui.xml >/dev/null 2>&1 || true
     adb logcat -d 2>/dev/null \
-      | grep -aE 'FATAL EXCEPTION|AndroidRuntime|com\.oziron\.nod' \
+      | grep -aE 'FATAL EXCEPTION|AndroidRuntime|ScreenReport|TestRunner|chromium|cr_' \
       | grep -avE 'token|secret|password|Authorization|nod_session' \
       || true
     # Which window had focus, and was the keyboard still open?

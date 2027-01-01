@@ -56,15 +56,18 @@ class SystemPickerTest {
     @get:Rule(order = 1)
     val compose = createAndroidComposeRule<MainActivity>()
 
+    @get:Rule(order = 2)
+    val report = ScreenReport()
+
     @Test
     fun t01_pageSurvivesFilePicker() {
         connect()
-        device.wait(Until.findObject(By.text("upload")), TIMEOUT_MS).click()
-        val before = device.wait(Until.findObject(By.textContains("LOAD-")), TIMEOUT_MS)?.text
+        open("upload")
+        val before = Page.line("LOAD-", TIMEOUT_MS)
         assertNotNull("Upload page is not visible.", before)
 
         device.click(device.displayWidth / 2, device.displayHeight / 2)
-        assertTrue("The file picker did not open.", device.wait(Until.hasObject(picker), TIMEOUT_MS))
+        assertTrue("The file picker did not open.", Screen.has(device, picker, TIMEOUT_MS))
         Thread.sleep(2_000)
         var presses = 0
         while (device.hasObject(picker) && presses < 4) {
@@ -73,20 +76,21 @@ class SystemPickerTest {
             presses++
         }
 
-        val after = device.wait(Until.findObject(By.textContains("LOAD-")), TIMEOUT_MS)?.text
+        val after = Page.line("LOAD-", TIMEOUT_MS)
         assertEquals("The page was reloaded behind the file picker.", before, after)
     }
 
     @Test
     fun t02_downloadIsSavedThroughPicker() {
         connect()
-        device.wait(Until.findObject(By.text("download")), TIMEOUT_MS).click()
-        val save = device.wait(
-            Until.findObject(By.text(Pattern.compile("save", Pattern.CASE_INSENSITIVE)).enabled(true)),
+        open("download")
+        val save = Screen.find(
+            device,
+            By.text(Pattern.compile("save", Pattern.CASE_INSENSITIVE)).enabled(true),
             TIMEOUT_MS
         )
         assertNotNull("The save screen did not open.", save)
-        save.click()
+        save!!.click()
 
         val content = sha256("nod-fixture-download".toByteArray())
         val expected = sha256(content).joinToString("") { "%02x".format(it) }
@@ -97,6 +101,10 @@ class SystemPickerTest {
             found = device.executeShellCommand("sha256sum $SAVED_FILE")
         }
         assertTrue("The downloaded file is missing or different: $found", found.startsWith(expected))
+    }
+
+    private fun open(linkText: String) {
+        assertTrue("Link '$linkText' not found.", Page.tap(device, linkText, TIMEOUT_MS))
     }
 
     private fun sha256(data: ByteArray): ByteArray =

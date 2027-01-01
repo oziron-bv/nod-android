@@ -14,9 +14,7 @@ import androidx.test.espresso.intent.matcher.IntentMatchers.hasAction
 import androidx.test.espresso.intent.rule.IntentsRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
-import androidx.test.uiautomator.Until
 import com.oziron.nod.security.SecretStores
 import java.io.File
 import java.security.MessageDigest
@@ -61,6 +59,9 @@ class UploadContractTest {
     @get:Rule(order = 2)
     val compose = createAndroidComposeRule<MainActivity>()
 
+    @get:Rule(order = 3)
+    val report = ScreenReport()
+
     @Test
     fun t01_uploadIsByteIdentical() {
         assumeTrue("Fixture arguments are missing.", origin.isNotBlank() && token.isNotBlank())
@@ -88,21 +89,19 @@ class UploadContractTest {
             }
         )
 
-        val uploadLink = device.wait(Until.findObject(By.textContains("upload")), 30_000)
-        assertNotNull("Upload link not found.", uploadLink)
-        uploadLink.click()
+        assertTrue("Upload link not found.", Page.tap(device, "upload", 30_000))
         assertTrue(
             "Upload page is not visible.",
-            device.wait(Until.hasObject(By.textContains("FILE-UPLOAD")), 30_000)
+            Page.shows("FILE-UPLOAD", 30_000)
         )
 
         device.click(device.displayWidth / 2, device.displayHeight / 2)
 
-        val resultNode = device.wait(Until.findObject(By.textContains("UPLOAD-OK")), 60_000)
-        assertNotNull("No upload confirmation from the fixture.", resultNode)
+        val confirmation = Page.line("UPLOAD-OK", 60_000)
+        assertNotNull("No upload confirmation from the fixture.", confirmation)
         assertTrue(
             "Uploaded bytes differ (expected ${expected.take(12)}…).",
-            resultNode.text.contains(expected)
+            confirmation!!.contains(expected)
         )
         source.delete()
     }

@@ -7,9 +7,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
-import androidx.test.uiautomator.Until
 import com.oziron.nod.security.SecretStores
 import org.junit.Assert.assertTrue
 import org.junit.Assume.assumeTrue
@@ -45,6 +43,9 @@ class BackNavigationTest {
     @get:Rule(order = 1)
     val compose = createAndroidComposeRule<MainActivity>()
 
+    @get:Rule(order = 2)
+    val report = ScreenReport()
+
     @Test
     fun t01_backFollowsHistoryThenCloses() {
         assumeTrue("Fixture arguments are missing.", origin.isNotBlank() && token.isNotBlank())
@@ -57,18 +58,16 @@ class BackNavigationTest {
             }
         )
 
-        val link = device.wait(Until.findObject(By.textContains("page 2")), 30_000)
-        assertTrue("Link to the second page not found.", link != null)
-        link.click()
+        assertTrue("Link to the second page not found.", Page.tap(device, "page 2", 30_000))
         assertTrue(
             "Second page is not visible after the tap.",
-            device.wait(Until.hasObject(By.textContains("PAGE-2-OK")), 60_000)
+            Page.shows("PAGE-2-OK", 60_000)
         )
 
         device.pressBack()
         assertTrue(
             "Back did not return to the first page.",
-            device.wait(Until.hasObject(By.textContains("NOD-FIXTURE-OK")), 60_000)
+            Page.shows("NOD-FIXTURE-OK", 60_000)
         )
 
         val activityRef = compose.activity
