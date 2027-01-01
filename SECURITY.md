@@ -2,8 +2,9 @@
 
 ## Reporting a problem
 
-Please use **Security → Report a vulnerability** on GitHub and not a public issue. Leave out
-real server addresses and access keys.
+Use **Security → Report a vulnerability** on GitHub if you see that button. Otherwise open an
+issue that only says you found a security problem, without the details, and we will arrange a
+private way to talk. Never post real server addresses or access keys.
 
 ## What the app protects
 
