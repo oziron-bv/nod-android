@@ -20,11 +20,13 @@ object ConnectHelper {
     /** How long one tap gets before tapping again. */
     private const val REACTION_TIMEOUT_MS = 8_000L
 
+    private const val POLL_MS = 500L
+
     /** The app ignores double taps, so a few attempts are enough. */
     private const val MAX_ATTEMPTS = 3
 
     /**
-     * Taps through [tap] until [text] is visible. The first tap must succeed; later ones are
+     * Taps through [tap] until [text] is visible, in the page or in the app itself. The first tap must succeed; later ones are
      * best effort, because the button disappears as soon as the page opens.
      */
     fun tapUntilText(
@@ -41,8 +43,12 @@ object ConnectHelper {
                 if (attempts == 0) tap() else runCatching { tap() }
                 attempts++
             }
-            if (Screen.has(device, By.textContains(text), REACTION_TIMEOUT_MS)) {
-                return true
+            val reaction = System.currentTimeMillis() + REACTION_TIMEOUT_MS
+            while (System.currentTimeMillis() < reaction) {
+                if (Page.shows(text, 0) || Screen.has(device, By.textContains(text), 0)) {
+                    return true
+                }
+                Thread.sleep(POLL_MS)
             }
             val error = visibleError(device)
             if (error != null) {

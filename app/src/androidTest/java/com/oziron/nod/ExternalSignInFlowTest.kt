@@ -84,7 +84,7 @@ class ExternalSignInFlowTest {
         intended(hasAction(Intent.ACTION_VIEW))
         assertTrue(
             "The WebView went to the provider itself instead of the browser.",
-            Screen.has(device, By.textContains("NOD-FIXTURE-OK"), 5_000)
+            Page.shows("NOD-FIXTURE-OK", 5_000)
         )
     }
 
@@ -100,7 +100,7 @@ class ExternalSignInFlowTest {
 
         assertTrue(
             "The original Nod page is not back after signing in.",
-            Screen.has(device, By.textContains("NOD-FIXTURE-OK"), 60_000)
+            Page.shows("NOD-FIXTURE-OK", 60_000)
         )
     }
 
@@ -116,7 +116,7 @@ class ExternalSignInFlowTest {
 
         assertTrue(
             "The original Nod page is not back after cancelling.",
-            Screen.has(device, By.textContains("NOD-FIXTURE-OK"), 60_000)
+            Page.shows("NOD-FIXTURE-OK", 60_000)
         )
         assertNull(
             "Cancelling must not show a security error.",
@@ -152,9 +152,7 @@ class ExternalSignInFlowTest {
     }
 
     private fun tapSignInLink() {
-        val link = Screen.find(device, By.textContains("sign in"), 30_000)
-        assertNotNull("Sign-in link not found on the Nod page.", link)
-        link!!.click()
+        assertTrue("Sign-in link not found on the Nod page.", Page.tap(device, "sign in", 30_000))
     }
 
     private fun waitForPending(): ExternalSignIn.Launch? {

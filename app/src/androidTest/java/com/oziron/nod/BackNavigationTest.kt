@@ -7,7 +7,6 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTextInput
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import androidx.test.uiautomator.By
 import androidx.test.uiautomator.UiDevice
 import com.oziron.nod.security.SecretStores
 import org.junit.Assert.assertTrue
@@ -59,18 +58,16 @@ class BackNavigationTest {
             }
         )
 
-        val link = Screen.find(device, By.textContains("page 2"), 30_000)
-        assertTrue("Link to the second page not found.", link != null)
-        link!!.click()
+        assertTrue("Link to the second page not found.", Page.tap(device, "page 2", 30_000))
         assertTrue(
             "Second page is not visible after the tap.",
-            Screen.has(device, By.textContains("PAGE-2-OK"), 60_000)
+            Page.shows("PAGE-2-OK", 60_000)
         )
 
         device.pressBack()
         assertTrue(
             "Back did not return to the first page.",
-            Screen.has(device, By.textContains("NOD-FIXTURE-OK"), 60_000)
+            Page.shows("NOD-FIXTURE-OK", 60_000)
         )
 
         val activityRef = compose.activity

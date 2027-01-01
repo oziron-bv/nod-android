@@ -63,7 +63,7 @@ class SystemPickerTest {
     fun t01_pageSurvivesFilePicker() {
         connect()
         open("upload")
-        val before = Screen.find(device, By.textContains("LOAD-"), TIMEOUT_MS)?.text
+        val before = Page.line("LOAD-", TIMEOUT_MS)
         assertNotNull("Upload page is not visible.", before)
 
         device.click(device.displayWidth / 2, device.displayHeight / 2)
@@ -76,7 +76,7 @@ class SystemPickerTest {
             presses++
         }
 
-        val after = Screen.find(device, By.textContains("LOAD-"), TIMEOUT_MS)?.text
+        val after = Page.line("LOAD-", TIMEOUT_MS)
         assertEquals("The page was reloaded behind the file picker.", before, after)
     }
 
@@ -104,9 +104,7 @@ class SystemPickerTest {
     }
 
     private fun open(linkText: String) {
-        val link = Screen.find(device, By.text(linkText), TIMEOUT_MS)
-        assertNotNull("Link '$linkText' not found.", link)
-        link!!.click()
+        assertTrue("Link '$linkText' not found.", Page.tap(device, linkText, TIMEOUT_MS))
     }
 
     private fun sha256(data: ByteArray): ByteArray =

@@ -96,7 +96,7 @@ class DeviceFlowTest {
         assertTrue("No clear message for an unreachable server.", message)
         assertNull(
             "A Nod page appeared for an unreachable server.",
-            device.findObject(By.textContains("NOD-FIXTURE-OK"))
+            Page.line("NOD-FIXTURE-OK")
         )
     }
 
@@ -153,11 +153,10 @@ class DeviceFlowTest {
             answerPermission(allow = false)
         )
 
-        val outcome = Screen.has(device, By.textStartsWith("AUDIO-ERROR"), 30_000)
-        assertNotNull("The page did not report a refusal.", outcome)
+        assertTrue("The page did not report a refusal.", Page.shows("AUDIO-ERROR", 30_000))
         assertNull(
             "Audio came through without permission.",
-            device.findObject(By.textStartsWith("AUDIO-OK"))
+            Page.line("AUDIO-OK")
         )
         assertTrue(
             "Microphone permission is still on after denying.",
@@ -185,17 +184,12 @@ class DeviceFlowTest {
 
         // Once allowed, the page must not see a refusal. A missing audio device on the emulator
         // is a limit of the device, not a refusal.
-        val outcome = Screen.has(device, By.text("AUDIO-OK"), 30_000) ||
-            Screen.has(device, By.textStartsWith("AUDIO-ERROR"), 5_000)
-        assertTrue("The audio result never came.", outcome)
-        val error = device.findObject(By.textStartsWith("AUDIO-ERROR"))
-        if (error != null) {
-            val text = error.text
-            assertFalse(
-                "The app refused audio despite the permission: $text",
-                text.contains("NotAllowed") || text.contains("PermissionDenied")
-            )
-        }
+        val outcome = Page.line("AUDIO-OK", 30_000) ?: Page.line("AUDIO-ERROR")
+        assertNotNull("The audio result never came.", outcome)
+        assertFalse(
+            "The app refused audio despite the permission: $outcome",
+            outcome!!.contains("NotAllowed") || outcome.contains("PermissionDenied")
+        )
     }
 
     @Test
@@ -227,12 +221,8 @@ class DeviceFlowTest {
     }
 
     private fun openAudioAndStart() {
-        val link = Screen.find(device, By.text("open audio test"), 30_000)
-        assertNotNull("Audio link not found on the Nod page.", link)
-        link!!.click()
-        val start = Screen.find(device, By.text("start audio"), 30_000)
-        assertNotNull("Start button of the audio test not found.", start)
-        start!!.click()
+        assertTrue("Audio link not found on the Nod page.", Page.tap(device, "open audio test", 30_000))
+        assertTrue("Start button of the audio test not found.", Page.tap(device, "start audio", 30_000))
     }
 
     /** Rotates this activity only and waits until the display has followed. */

@@ -18,6 +18,7 @@ class ScreenReport : TestWatcher() {
         val texts = Regex(""" (?:text|content-desc)="([^"]+)"""").findAll(dump.toString("UTF-8"))
             .map { it.groupValues[1] }
             .joinToString(" | ")
-        Log.i("ScreenReport", "com.oziron.nod ${description.displayName}: $texts")
+        val page = runCatching { Page.visibleText() }.getOrNull()?.replace('\n', '/')
+        Log.i("ScreenReport", "com.oziron.nod ${description.displayName}: $texts [page: $page]")
     }
 }
